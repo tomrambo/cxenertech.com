@@ -11,7 +11,7 @@ public_dir: public
 cms: none
 blog_path: /knowledge/articles
 content_dir: app/utils
-skill_hash: 79a2a7ec47671b035ce5867f38d8f70d87a04eda2ad04b6a790928b6ba8f7bae
+skill_hash: c1f0953cfd0a93448af142a01d9fff298e95f160a6a7320020a52b71c7990891
 publishing:
   strategy: other
   blog_path: /knowledge/articles

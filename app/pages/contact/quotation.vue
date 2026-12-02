@@ -29,12 +29,12 @@ const form = reactive({
   type: defaultServiceType(),
   capacity: '',
   message: '',
-  websiteUrl: '',
   borrowerType: 'individual' as 'individual' | 'company',
   financeProduct: 'unsure' as 'hire_purchase' | 'leasing' | 'unsure',
   siteOwnership: 'own' as 'own' | 'rent_with_consent' | 'unsure',
   monthlyBill: '',
   budgetHint: '',
+  faxTrap: '',
 })
 
 watch(
@@ -84,7 +84,7 @@ async function onSubmit() {
         packageCode: typeof route.query.package === 'string' ? route.query.package : '',
         pagePath: route.fullPath,
         sourceDetail: 'cxenertech.com',
-        websiteUrl: form.websiteUrl,
+        ...(form.faxTrap.trim() ? { websiteUrl: form.faxTrap.trim() } : {}),
         entryKind: isFinance.value ? 'finance' : 'quote_form',
         intent: isFinance.value ? 'finance' : 'quote',
         borrowerType: isFinance.value ? form.borrowerType : undefined,
@@ -321,8 +321,16 @@ usePageSeo({
             <textarea id="message" v-model="form.message" placeholder="สถานที่ ประเภทอาคาร ความต้องการพิเศษ ฯลฯ" />
           </div>
           <div class="hp" aria-hidden="true">
-            <label for="websiteUrl">เว็บไซต์</label>
-            <input id="websiteUrl" v-model="form.websiteUrl" type="text" tabindex="-1" autocomplete="off" />
+            <label for="cx_hp_fax">fax</label>
+            <input
+              id="cx_hp_fax"
+              v-model="form.faxTrap"
+              type="text"
+              name="cx_hp_fax"
+              tabindex="-1"
+              autocomplete="new-password"
+              inputmode="none"
+            />
           </div>
           <p v-if="errorMsg" class="quote__error">{{ errorMsg }}</p>
           <p>
